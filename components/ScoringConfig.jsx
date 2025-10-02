@@ -69,9 +69,9 @@ export default function ScoringConfig({ setIsConfigComplete }) {
                 className="w-24 text-center"
                 disabled={key === 'ALL_IN_HAND'} // 全求人分数自动计算
               />
-              {key === 'ALL_PUNGS' && (
+              {/* {key === 'ALL_PUNGS' && (
                   <span className="text-xs text-gray-500"> (全求人 = 碰碰胡 x 2)</span>
-              )}
+              )} */}
             </div>
           ))}
         </div>

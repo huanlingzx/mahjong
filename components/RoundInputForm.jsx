@@ -244,23 +244,23 @@ export default function RoundInputForm({ players, roundNum, dispatchRounds, upda
           {!isDraw && (
             <>
               <h3 className="text-lg font-semibold border-b pb-2">本局玩家倍率设置 (红中 / 加倍)</h3>
-              <div className="grid grid-cols-4 gap-4 text-sm">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
                 {playerConfigs.map(p => {
                   const player = players.find(fp => fp.id === p.playerId) || {};
                   
                   return (
                     <div key={p.playerId} className="p-3 border rounded">
-                      <p className="font-bold mb-2">{p.playerName}</p>
+                      <p className="font-bold mb-2 truncate">{p.playerName}</p>
                       <div className="space-y-2">
                         {/* 红中数 */}
                         <div className="flex items-center justify-between">
-                          <label>红中数:</label>
+                          <label className="text-xs">红中数:</label>
                           <Input
                             type="number"
                             min="0"
                             value={p.numRedDragons}
                             onChange={(e) => handleConfigChange(p.playerId, 'numRedDragons', parseInt(e.target.value) || 0)}
-                            className="w-16 h-8 text-center"
+                            className="w-12 h-8 text-center text-xs"
                           />
                         </div>
                         
@@ -271,7 +271,7 @@ export default function RoundInputForm({ players, roundNum, dispatchRounds, upda
                             checked={p.isDoubled}
                             onCheckedChange={(checked) => handleConfigChange(p.playerId, 'isDoubled', checked)}
                           />
-                          <label htmlFor={`double-${p.playerId}`}>开局加倍 (本局)</label>
+                          <label htmlFor={`double-${p.playerId}`} className="text-xs">开局加倍 (本局)</label>
                         </div>
                         
                         {/* 默认加倍 Checkbox */}
@@ -309,7 +309,7 @@ export default function RoundInputForm({ players, roundNum, dispatchRounds, upda
                     </div>
 
                     {/* 动作类型和行动者 */}
-                    <div className="grid grid-cols-3 gap-4">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                       {/* Type */}
                       <Select onValueChange={(v) => handleEventChange(index, 'type', v)} value={event.type}>
                         <SelectTrigger>
@@ -387,8 +387,8 @@ export default function RoundInputForm({ players, roundNum, dispatchRounds, upda
                     {/* 大牌 (仅胡牌事件或杠冲) */}
                     {(isHu || event.isBackfired) && (
                       <div className="space-y-2 pt-2 border-t mt-3">
-                        <p className="font-medium">大牌 (额外分数 - {isHu && !event.isBackfired ? '胡牌者' : '杠冲胡牌者'}):</p>
-                        <div className="flex flex-wrap gap-4">
+                        <p className="font-medium text-sm">大牌 (额外分数 - {isHu && !event.isBackfired ? '胡牌者' : '杠冲胡牌者'}):</p>
+                        <div className="flex flex-wrap gap-2">
                           {getBigHandOptions().map(hand => (
                             <div key={hand.value} className="flex items-center space-x-2">
                               <Checkbox

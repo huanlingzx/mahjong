@@ -8,18 +8,18 @@ export default function RoundResultDialog({ isOpen, onClose, round, players, rou
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-[p00px]">
+      <DialogContent className="sm:max-w-[800px] w-[95%]">
         <DialogHeader>
           <DialogTitle>第 {round.roundId} 局结算结果</DialogTitle>
         </DialogHeader>
         
         {/* 1. 分数表格 */}
-        <div className="mt-4">
+        <div className="mt-4 overflow-x-auto">
           <h4 className="font-semibold mb-2">本局得分</h4>
-          <Table>
+          <Table className="min-w-[600px] md:min-w-0">
             <TableHeader>
               <TableRow>
-                <TableHead>玩家</TableHead>
+                <TableHead className="w-[80px]">玩家</TableHead>
                 <TableHead>红中数</TableHead>
                 <TableHead>开局加倍</TableHead>
                 <TableHead>初始倍率</TableHead>

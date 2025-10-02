@@ -1,6 +1,15 @@
 // components/AnalyticsPage.jsx
 import { useMemo } from 'react';
 import { analyzeData } from '@/lib/dataAnalysis';
+import { exportJson } from '@/lib/utils';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -12,6 +21,16 @@ import {
 export default function AnalyticsPage({ rounds, players, onBack }) {
   const analysis = useMemo(() => analyzeData(rounds, players), [rounds, players]);
   
+  // 导出统计报告
+  const handleExportStats = () => {
+    exportJson(analysis, 'mahjong_analysis_report');
+  };
+  
+  // 导出原始回合数据
+  const handleExportRounds = () => {
+    exportJson({ rounds, players }, 'mahjong_raw_data');
+  };
+
   // 准备分数曲线数据
   const scoreChartData = useMemo(() => {
     if (!analysis.playerStatsArray || analysis.playerStatsArray.length === 0) return [];
@@ -44,8 +63,29 @@ export default function AnalyticsPage({ rounds, players, onBack }) {
   return (
     <div className="p-4 space-y-8">
       <div className="flex justify-between items-center border-b pb-4">
-        <h2 className="text-3xl font-bold">数据分析报告 ({analysis.totalRounds} 局)</h2>
-        <Button onClick={onBack}>返回计分</Button>
+      <h2 className="text-3xl font-bold">数据分析报告 ({analysis.totalRounds} 局)</h2>
+        
+        <div className="flex space-x-3">
+            <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                    <Button variant="outline">
+                        导出数据
+                    </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                    <DropdownMenuLabel>选择导出内容</DropdownMenuLabel>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem onClick={handleExportStats}>
+                        导出统计报告 (JSON)
+                    </DropdownMenuItem>
+                    <DropdownMenuItem onClick={handleExportRounds}>
+                        导出原始回合数据 (JSON)
+                    </DropdownMenuItem>
+                </DropdownMenuContent>
+            </DropdownMenu>
+            
+            <Button onClick={onBack}>返回计分</Button>
+        </div>
       </div>
 
       {/* 1. 分数曲线图 */}
@@ -77,10 +117,10 @@ export default function AnalyticsPage({ rounds, players, onBack }) {
       {/* 2. 玩家操作统计 */}
       <Card>
         <CardHeader><CardTitle>玩家操作统计</CardTitle></CardHeader>
-        <CardContent>
-          <Table>
+        <CardContent className="overflow-x-auto">
+          <Table className="min-w-[1000px]">
             <TableHeader>
-              <TableRow>
+              <TableRow className="text-xs">
                 <TableHead>玩家</TableHead>
                 <TableHead>总得分</TableHead>
                 <TableHead>胡牌次数</TableHead>
@@ -96,7 +136,7 @@ export default function AnalyticsPage({ rounds, players, onBack }) {
             </TableHeader>
             <TableBody>
               {analysis.playerStatsArray.map(stats => (
-                <TableRow key={stats.name}>
+                <TableRow key={stats.name} className="text-xs">
                   <TableCell className="font-medium">{stats.name}</TableCell>
                   <TableCell className={`font-bold ${stats.totalScore >= 0 ? 'text-green-600' : 'text-red-600'}`}>{stats.totalScore}</TableCell>
                   <TableCell>{stats.huCount}</TableCell>
@@ -118,8 +158,8 @@ export default function AnalyticsPage({ rounds, players, onBack }) {
       {/* 3. 大牌统计 */}
       <Card>
         <CardHeader><CardTitle>大牌次数统计</CardTitle></CardHeader>
-        <CardContent>
-          <Table>
+        <CardContent className="overflow-x-auto">
+          <Table className="min-w-[600px]">
             <TableHeader>
               <TableRow>
                 <TableHead>玩家</TableHead>
@@ -145,8 +185,8 @@ export default function AnalyticsPage({ rounds, players, onBack }) {
       {/* 4. 倍率信息统计 */}
       <Card>
         <CardHeader><CardTitle>倍率相关统计</CardTitle></CardHeader>
-        <CardContent>
-          <Table>
+        <CardContent className="overflow-x-auto">
+          <Table className="min-w-[500px]">
             <TableHeader>
               <TableRow>
                 <TableHead>玩家</TableHead>

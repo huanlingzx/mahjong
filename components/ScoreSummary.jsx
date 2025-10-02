@@ -26,8 +26,8 @@ export default function ScoreSummary({ rounds, players }) {
         <CardHeader>
           <CardTitle>累计总分排名</CardTitle>
         </CardHeader>
-        <CardContent>
-          <Table>
+        <CardContent className="overflow-x-auto">
+          <Table className="min-w-[100px] md:min-w-0">
             <TableHeader>
               <TableRow>
                 <TableHead>排名</TableHead>
@@ -59,8 +59,8 @@ export default function ScoreSummary({ rounds, players }) {
             <CardHeader>
               <CardTitle>第 {round.roundId} 局</CardTitle>
             </CardHeader>
-            <CardContent>
-              <Table>
+            <CardContent className="overflow-x-auto">
+              <Table className="min-w-[100px] md:min-w-0">
                 <TableHeader>
                   <TableRow>
                     <TableHead>玩家</TableHead>
